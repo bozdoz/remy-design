@@ -39,9 +39,9 @@ Breakpoint rationale: [web.dev](https://web.dev/articles/responsive-web-design-b
 
 ## Contact form
 
-The HTML form posts to FormSubmit and routes enquiries to `jeremyrcormier@gmail.com`. It includes a honeypot, native email/message validation and explicitly enabled FormSubmit CAPTCHA. All countries are allowed. The form uses the recipient identifier supplied by FormSubmit rather than exposing the Gmail address in its action URL. The recipient confirmed activation on October 9, 2026. The redirect is `https://remydesign.ca/thanks/`; a direct email link is also provided.
+The HTML form posts to `https://formspree.io/f/xrpkbgbn` and routes enquiries to `jeremyrcormier@gmail.com`. Submission Archive, Formshield and reCAPTCHA were enabled in the Formspree dashboard on December 7, 2026. It uses native POST so Formspree can present its hosted CAPTCHA and confirmation page, including when JavaScript is unavailable. The free plan does not include a custom redirect; `/thanks/` is retained for compatibility. The `_gotcha` honeypot and accessible email/message validation remain enabled. All countries are allowed. The direct email link remains available.
 
-No live submission was sent during verification. After deployment, submit a real test enquiry and confirm receipt. See [FormSubmit setup](https://formsubmit.co/) and [documentation](https://formsubmit.co/documentation).
+No live submission was sent during automated verification. After deployment, submit a real test enquiry, complete CAPTCHA and confirm both its dashboard entry and Gmail delivery. Manage submissions at https://formspree.io/forms/xrpkbgbn/submissions.
 
 ## Deployment
 

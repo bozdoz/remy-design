@@ -171,7 +171,7 @@ if (form) {
   form.noValidate = true;
   const controls = [
     ...form.querySelectorAll(
-      'input:not([type="hidden"]):not([name="_honey"]),textarea',
+      'input:not([type="hidden"]):not([name="_gotcha"]),textarea',
     ),
   ];
   const summary = form.querySelector(".form-error-summary");

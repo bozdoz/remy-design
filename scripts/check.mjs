@@ -62,10 +62,10 @@ for (const file of walk(root).filter((f) => f.endsWith(".html"))) {
   );
   if (html.includes("<form ")) {
     assert(
-      html.includes('name="_captcha" value="true"'),
-      `${file}: CAPTCHA missing`,
+      html.includes('action="https://formspree.io/f/xrpkbgbn"'),
+      `${file}: Formspree endpoint missing (CAPTCHA is configured in the dashboard)`,
     );
-    assert(html.includes('name="_honey"'), `${file}: honeypot missing`);
+    assert(html.includes('name="_gotcha"'), `${file}: honeypot missing`);
   }
   assert(!/figma\.com\/api\/mcp/.test(html), `${file}: temporary Figma URL`);
 }
@@ -81,7 +81,7 @@ for (const p of projects) {
 const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
 assert(
   home.includes(
-    'action="https://formsubmit.co/e821d94bc8a38489dfc9f1fb05de10db"',
+    'action="https://formspree.io/f/xrpkbgbn"',
   ),
 );
 assert(
